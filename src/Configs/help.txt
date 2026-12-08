@@ -1,0 +1,2 @@
+Configuration files for third party APIs/services like passport/S3,etc.
+Naming of files- Normal project file naming scheme

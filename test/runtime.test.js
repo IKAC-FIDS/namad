@@ -1,0 +1,10 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { loadConfig } = require('../src/Configs/runtime');
+const valid = { MONGO_URI: 'mongodb://localhost:27017/namad' };
+test('safe default disables legacy routes', () => { assert.equal(loadConfig(valid).legacyEnabled, false); assert.equal(loadConfig(valid).port, 5000); });
+test('database URI required', () => assert.throws(() => loadConfig({})));
+test('invalid port rejected', () => assert.throws(() => loadConfig({...valid, PORT:'0'})));
+test('legacy requires strong token', () => assert.throws(() => loadConfig({...valid, ENABLE_LEGACY_WALLET_API:'true', LEGACY_API_TOKEN:'short'})));
+test('legacy explicit opt-in', () => assert.equal(loadConfig({...valid, ENABLE_LEGACY_WALLET_API:'true', LEGACY_API_TOKEN:'x'.repeat(32)}).legacyEnabled, true));
+test('database credentials must be paired', () => assert.throws(() => loadConfig({...valid, MONGO_USER:'namad'})));

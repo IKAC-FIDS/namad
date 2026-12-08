@@ -1,0 +1,2 @@
+This folder would contain all the functions for your APIs.
+Naming of files- xxxxx.controllers.js
